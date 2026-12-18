@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کارت عروسی جیلانی &amp; محمدی</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: #f7f3ee;
+    min-height: 100vh;
+    color: #5a4a3a;
+    overflow-x: hidden;
+  }
+
+  .floral-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ====== صفحه ورود (Splash) ====== */
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #f7f3ee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transition: opacity .9s ease, visibility .9s;
+  }
+  .splash.hide { opacity: 0; visibility: hidden; }
+
+  .splash .monogram {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    letter-spacing: 2px;
+    color: #8a6f4a;
+    margin-bottom: 28px;
+    direction: ltr;
+  }
+  .splash .monogram span {
+    display: inline-block;
+    font-size: 25px;
+    color: #b99a6b;
+    margin: 0 5px;
+    transform: translateY(-2px);
+  }
+  .splash .tap {
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #8a6f4a;
+    letter-spacing: 1px;
+    padding: 14px 34px;
+    border: 1.5px solid #b99a6b;
+    border-radius: 50px;
+    background: rgba(250,247,242,0.9);
+    animation: pulseTap 1.8s infinite ease-in-out;
+  }
+  @keyframes pulseTap {
+    0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(185,154,107,0.4); }
+    50%     { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(185,154,107,0); }
+  }
+  .splash .hint {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #a89070;
+  }
+
+  /* ====== کارت ====== */
+  .wrap {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px 100px;
+  }
+
+  .frame {
+    width: min(540px, 94vw);
+    border: 1.5px solid #b99a6b;
+    padding: 42px 26px 38px;
+    text-align: center;
+    background: rgba(250,247,242,0.88);
+    backdrop-filter: blur(2px);
+    box-shadow: 0 14px 40px rgba(170,140,90,0.12);
+    animation: fadeIn 1.3s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .monogram {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: #8a6f4a;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    direction: ltr;
+  }
+  .monogram .slash {
+    display: inline-block;
+    font-size: 23px;
+    color: #b99a6b;
+    margin: 0 5px;
+    transform: translateY(-2px);
+  }
+
+  .names {
+    direction: ltr;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    letter-spacing: 5px;
+    color: #5a4a3a;
+    font-weight: 500;
+    line-height: 2;
+    text-transform: uppercase;
+  }
+  .names .fa-label {
+    display: block;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #a89070;
+    letter-spacing: 0;
+    margin-top: 3px;
+    text-transform: none;
+  }
+  .names .amp {
+    display: block;
+    font-size: 20px;
+    color: #b99a6b;
+    letter-spacing: 0;
+    margin: 5px 0;
+  }
+
+  .date {
+    margin-top: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    letter-spacing: 4px;
+    color: #8a6f4a;
+    direction: ltr;
+  }
+
+  .poem {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 18px;
+    font-family: 'Amiri', 'Vazirmatn', serif;
+    font-size: clamp(14px, 3.6vw, 17px);
+    font-weight: 400;
+    line-height: 2.1;
+    color: #5a4936;
+    text-align: center;
+  }
+  .poem span {
+    display: block;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  .time {
+    margin-top: 22px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #8a6f4a;
+    letter-spacing: 0.5px;
+  }
+  .time .label { color: #b99a6b; margin-left: 6px; }
+
+  .address {
+    margin-top: 24px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 2.1;
+    color: #5f4f3d;
+  }
+  .address .label {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #b99a6b;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .menu {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 28px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #8a6f4a;
+    z-index: 5;
+  }
+  .menu a { color: inherit; text-decoration: none; }
+
+  .welcome {
+    margin-top: 26px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #a89070;
+  }
+
+  @media (max-width: 420px) {
+    .frame { padding: 34px 18px 30px; }
+    .poem { gap: 8px 12px; }
+    .names { font-size: 24px; letter-spacing: 4px; }
+  }
+</style>
+</head>
+<body>
+
+  <svg class="floral-bg" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#b99a6b" stroke-width="1.2" stroke-linecap="round">
+      <path d="M420 900 C 430 700, 380 520, 430 300 C 450 200, 500 120, 560 60"/>
+      <path d="M430 650 C 500 600, 560 560, 640 560"/>
+      <path d="M415 480 C 350 430, 300 380, 260 300"/>
+      <path d="M440 250 C 500 220, 540 180, 600 160"/>
+      <path d="M470 620 C 520 590, 540 620, 500 660 C 480 640, 470 630, 470 620Z"/>
+      <path d="M560 560 C 610 540, 630 570, 590 610"/>
+      <g transform="translate(430 300)">
+        <path d="M0 0 C -40 -30, -70 -10, -50 20 C -30 40, -10 30, 0 0Z"/>
+        <path d="M0 0 C 40 -30, 70 -10, 50 20 C 30 40, 10 30, 0 0Z"/>
+        <path d="M0 0 C -20 -50, 10 -70, 20 -40 C 30 -10, 10 0, 0 0Z"/>
+        <circle cx="0" cy="0" r="6"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- ====== صفحه ورود ====== -->
+  <div class="splash" id="splash">
+    <div class="monogram">J<span>♥</span>M</div>
+    <div class="tap">برای ورود لمس کنید</div>
+    <div class="hint">🎵 با لمس، آهنگ پخش می‌شود</div>
+  </div>
+
+
+  <div class="wrap">
+    <div class="frame">
+      <div class="monogram">J<span class="slash">♥</span>M</div>
+
+      <div class="names">
+        JILANI
+        <span class="fa-label">عروس</span>
+        <span class="amp">&amp;</span>
+        MOHAMMADI
+        <span class="fa-label">داماد</span>
+      </div>
+
+      <div class="date">02 | 10 | 1405</div>
+
+      <div class="poem">
+        <span>به مهر و عشق، دل از عشق تو چراغان است</span>
+        <span>کنار تو، همه دنیای من گلستان است</span>
+        <span>چه خوش‌تر از سفر عمر، در کنار کسی</span>
+        <span>که بودنش سبب آرامش دل و جان است</span>
+      </div>
+
+      <div class="time">
+        <span class="label">ساعت:</span> ۱۸ الی ۲۳
+      </div>
+
+      <div class="address">
+        <span class="label">آدرس مراسم</span>
+        کرج، بعد از پل هوایی حصارک،<br>
+        نرسیده به بازار آهن کمال‌شهر، سمت راست،<br>
+        تالار مجلل آی تک
+      </div>
+    </div>
+
+    <div class="welcome">خوش آمدید</div>
+  </div>
+
+  <nav class="menu">
+    <a href="https://www.google.com/maps/search/?api=1&query=تالار+مجلل+آی+تک+کمال+شهر+کرج" target="_blank">مکان</a>
+    <a href="#top">خانه</a>
+    <a href="#" onclick="return false;">دعوت</a>
+  </nav>
+
+  <!-- 👇 فایل MP3 را با نام song.mp3 کنار همین index.html بگذارید -->
+  <audio id="bgMusic" src="https://irsv.upmusics.com/AliBZ/Are%20Manm%20Dust%20Darm%20(320).mp3" loop preload="auto" autoplay playsinline></audio>
+
+<script>
+  const audio = document.getElementById('bgMusic');
+  const splash = document.getElementById('splash');
+  let entered = false;
+
+  function enterCard() {
+    if (entered) return;
+    entered = true;
+
+    // پخش موسیقی با همان لمس دکمه ورود آغاز می‌شود.
+    audio.volume = 0.85;
+    audio.play().catch(error => {
+      console.log("پخش آهنگ انجام نشد:", error);
+    });
+
+    splash.classList.add('hide');
+  }
+
+  splash.addEventListener('click', enterCard);
+  splash.addEventListener('touchstart', enterCard, { passive: true });
+</script>
+</body>
+</html>
